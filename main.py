@@ -9,7 +9,7 @@ SLOTS = {"entry.txt": 200}  # review must fit one 200-char line
 
 def pour(src: pathlib.Path, dst: pathlib.Path, name: str, cap: int) -> dict:
     body = (src / name).read_text(encoding="utf-8").strip()
-    passed = 1 <= len(body) <= cap
+    passed = 1 <= len(body) <= cap and body != ""
     if passed:
         dst.mkdir(parents=True, exist_ok=True)
         (dst / name).write_text(body, encoding="utf-8")
